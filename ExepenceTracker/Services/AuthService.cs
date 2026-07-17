@@ -1,5 +1,6 @@
 ﻿using ExepenceTracker.Data;
 using ExepenceTracker.Dto;
+using ExepenceTracker.DTO;
 using ExepenceTracker.Entities;
 using ExepenceTracker.GenericResponce;
 using ExepenceTracker.IServices;
@@ -49,7 +50,6 @@ namespace ExepenceTracker.Services
                         Data = null
                     };
                 }
-
                 // Login Success
                 return new ResponceResult<User>
                 {
@@ -68,6 +68,48 @@ namespace ExepenceTracker.Services
                     Message = "Something went wrong. Please try again later.",
                     Data = null
                 };
+            }
+        }
+
+
+        // Register Service
+
+        public async Task<ResponceResult<User>> RegisterUser(RegisterDto dto)
+        {
+            try
+            {
+                var existing = await _context.Users.AnyAsync(x => x.Email == dto.Email);
+                if (existing)
+                {
+                    return new ResponceResult<User>
+                    {
+                        StatusCode = 401,
+                        IsSuccess = false,
+                        Message = "Email Already exist, please register with new email",
+                        Data = null
+                    };
+                }
+
+                _context.Users.Add(new Entities.User
+                {
+                    Name = dto.Name,
+                    Email = dto.Email,
+                    Password = dto.Password,
+                    CreatedAt = DateTime.UtcNow
+                });
+
+                await _context.SaveChangesAsync();
+                return new ResponceResult<User>
+                {
+                    StatusCode = 200,
+                    IsSuccess = true,
+                    Message = "Register successfully",
+                    Data = null
+                };
+            }
+            catch (Exception)
+            {
+                throw;
             }
         }
     }

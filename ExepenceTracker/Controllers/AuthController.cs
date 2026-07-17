@@ -1,7 +1,9 @@
 ﻿using ExepenceTracker.Dto;
+using ExepenceTracker.DTO;
 using ExepenceTracker.GenericResponce;
 using ExepenceTracker.IServices;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ExepenceTracker.Controllers;
@@ -22,21 +24,33 @@ public class AuthController : ControllerBase
         try
         {
            var result  = await _authService.LoginUser(loginDto);
-            if(result.IsSuccess == false)
-            {
+            if(!result.IsSuccess)
                 return NotFound(ResponceResult<string>.Failure("User not found", 0));
-            }
-            if(result.IsSuccess ==  false)
-            {
-                return BadRequest(ResponceResult<string>.Failure( "Somthing went wrong", 0));
-            }
+            
             return Ok(ResponceResult<string>.Success("Login successfully", null));
+        }
+        catch (Exception)
+        {
+                return BadRequest(ResponceResult<string>.Failure("Somthing went wrong", 0));
+        }
+    }
 
+
+    // Registerd Api
+    [HttpPost("Register")]
+    public async Task<IActionResult> RegisterUser([FromBody] RegisterDto registerDto)
+    {
+        try
+        {
+            var result = await _authService.RegisterUser(registerDto);
+            if(!result.IsSuccess)
+                return Ok(ResponceResult<string>.Failure("Email Already exist, please register with new email", 0));
+
+            return Ok(ResponceResult<string>.Success("Register successfully", null));
         }
         catch (Exception)
         {
             throw;
         }
-
     }
 }

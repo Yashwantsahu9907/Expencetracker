@@ -51,7 +51,7 @@ namespace ExepenceTracker.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
                 });
 
             modelBuilder.Entity("ExepenceTracker.Entities.Expense", b =>
@@ -99,7 +99,7 @@ namespace ExepenceTracker.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Expenses");
+                    b.ToTable("Expenses", (string)null);
                 });
 
             modelBuilder.Entity("ExepenceTracker.Entities.Income", b =>
@@ -141,7 +141,7 @@ namespace ExepenceTracker.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Incomes");
+                    b.ToTable("Incomes", (string)null);
                 });
 
             modelBuilder.Entity("ExepenceTracker.Entities.User", b =>
@@ -181,7 +181,7 @@ namespace ExepenceTracker.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("ExepenceTracker.Entities.Expense", b =>
