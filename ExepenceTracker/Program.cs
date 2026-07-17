@@ -1,4 +1,6 @@
 using ExepenceTracker.Data;
+using ExepenceTracker.IServices;
+using ExepenceTracker.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +11,8 @@ builder.Services.AddDbContext<AppDbContext>(option =>
 
 // Add services to the container.
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<IAuthService, AuthService>(); 
 
 var app = builder.Build();
 

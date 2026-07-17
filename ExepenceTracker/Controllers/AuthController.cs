@@ -1,0 +1,42 @@
+﻿using ExepenceTracker.Dto;
+using ExepenceTracker.GenericResponce;
+using ExepenceTracker.IServices;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ExepenceTracker.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class AuthController : ControllerBase
+{
+    // Dependency injection  inject IAuthService
+    private readonly IAuthService _authService;
+    public AuthController(IAuthService authService)
+    {
+        _authService = authService;
+    }
+    [HttpPost("Login")]
+   public async Task<IActionResult> Login([FromBody]LoginDto loginDto)
+    {
+        try
+        {
+           var result  = await _authService.LoginUser(loginDto);
+            if(result.IsSuccess == false)
+            {
+                return NotFound(ResponceResult<string>.Failure("User not found", 0));
+            }
+            if(result.IsSuccess ==  false)
+            {
+                return BadRequest(ResponceResult<string>.Failure( "Somthing went wrong", 0));
+            }
+            return Ok(ResponceResult<string>.Success("Login successfully", null));
+
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+
+    }
+}
