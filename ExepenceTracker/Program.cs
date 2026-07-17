@@ -13,6 +13,8 @@ builder.Services.AddDbContext<AppDbContext>(option =>
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<IAuthService, AuthService>(); 
+builder.Services.AddScoped<ICategoryService, CategoryService>(); 
+
 
 var app = builder.Build();
 

@@ -26,4 +26,27 @@ public class ResponceResult<T>
             Data = default
         };
     }
+
+    public static ResponceResult<T> Added(T data, string message)
+    {
+        return new ResponceResult<T>
+        {
+            StatusCode = 200,
+            IsSuccess = true,
+            Message = message,
+            Data = data
+        };
+    }
+
+
+    public static ResponceResult<T> Exist(T data, string message)
+    {
+        return new ResponceResult<T>
+        {
+            StatusCode = 409,
+            IsSuccess = true,
+            Message = message,
+            Data = data
+        };
+    }
 }
