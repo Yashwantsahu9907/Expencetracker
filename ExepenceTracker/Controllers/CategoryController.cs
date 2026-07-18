@@ -43,4 +43,11 @@ public class CategoryController : ControllerBase
     {
         return Ok(await _categoryService.DeleteCategory(id));
     }
+
+
+    [HttpGet("GetByID/{id}")]
+    public async Task<IActionResult> GetCategoryById(int id)
+    {
+        return Ok(await _categoryService.GetCategoryById(id));
+    }
 }

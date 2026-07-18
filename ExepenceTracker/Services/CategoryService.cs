@@ -47,23 +47,31 @@ public class CategoryService : ICategoryService
 
 
     // Get All category
-    public async Task<List<CategoryDto>> GetAllCategoryAsync()
+    public async Task<ResponceResult<List<CategoryDto>>> GetAllCategoryAsync()
     {
         try
         {
-            return await _context.Categories  // Reasd data from databse
-                .AsNoTracking()
-                .Select(x => new CategoryDto
+            var categories = await _context.Categories.AsNoTracking().Select(x => new CategoryDto  // read data from database
                 {
+                    Id = x.Id,
                     Name = x.Name
                 })
                 .ToListAsync();
+
+            return new ResponceResult<List<CategoryDto>>
+            {
+                StatusCode = 200,
+                IsSuccess = true,
+                Message = "All Data",
+                Data = categories
+            };
         }
         catch (Exception)
         {
             throw;
         }
     }
+    
 
 
     // Update  category
@@ -112,14 +120,17 @@ public class CategoryService : ICategoryService
         try
         {
             var category = await _context.Categories
-               .FirstOrDefaultAsync();
+               .FirstOrDefaultAsync(x => x.Id == id);
+           
             if (category == null)
             {
                 throw new Exception("Category not found");
             }
-          
 
-            _context.Categories.Remove(category);
+            category.IsDeleted = true;
+           
+
+            _context.Categories.Update(category);
             await _context.SaveChangesAsync();
 
             return new ResponceResult<bool>
@@ -139,6 +150,41 @@ public class CategoryService : ICategoryService
                 IsSuccess = false,
                 Message = ex.Message
             };
+        }
+    }
+
+
+    // get category by id
+
+    public async Task<ResponceResult<CategoryDto>> GetCategoryById(int id)
+    {
+        try
+        {
+           
+            var category = await _context.Categories.FirstOrDefaultAsync(x => x.Id == id  && x.IsDeleted == false);
+            if (category == null)
+            {
+                throw new Exception("Category not found");
+            }
+
+            var categoryDto = new CategoryDto
+            {
+                Id = category.Id,
+                Name = category.Name
+            };
+
+            return new ResponceResult<CategoryDto>
+            {
+                StatusCode = 200,
+                IsSuccess = true,
+                Message = "Data find successfully",
+                Data = categoryDto
+
+            };
+        }
+        catch (Exception)
+        {
+            throw;
         }
     }
 }
