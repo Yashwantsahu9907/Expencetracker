@@ -45,7 +45,7 @@ public class ResponceResult<T>
         {
             StatusCode = 409,
             IsSuccess = true,
-            Message = message,
+            Message = "Category not found, first create categry",
             Data = data
         };
     }

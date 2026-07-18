@@ -25,23 +25,120 @@ public class CategoryService : ICategoryService
                 Name = dto.Name,
                 CreatedAt = DateTime.UtcNow
             };
-            _context.Add(category);
+            _context.Categories.Add(category);
             await _context.SaveChangesAsync();
 
 
             return new ResponceResult<User>
             {
                 StatusCode = 200,
-            IsSuccess = true,
-            Message = "Category Added",
-            Data = null
+                IsSuccess = true,
+                Message = "Category Added",
+                Data = null
             };
         }
 
-       
+
         catch (Exception)
         {
             throw;
+        }
+    }
+
+
+    // Get All category
+    public async Task<List<CategoryDto>> GetAllCategoryAsync()
+    {
+        try
+        {
+            return await _context.Categories  // Reasd data from databse
+                .AsNoTracking()
+                .Select(x => new CategoryDto
+                {
+                    Name = x.Name
+                })
+                .ToListAsync();
+        }
+        catch (Exception)
+        {
+            throw;
+        }
+    }
+
+
+    // Update  category
+    public async Task<ResponceResult<CategoryUpdateDto>> UpdateCategory(CategoryUpdateDto dto)
+    {
+        try
+        {
+            var category = await _context.Categories
+                .FirstOrDefaultAsync(x => x.Id == dto.Id);
+            if (category == null)
+            {
+                throw new Exception("Category not found");
+            }
+            category.Name = dto.Name;
+
+            _context.Categories.Update(category);
+            await _context.SaveChangesAsync();
+
+            return new ResponceResult<CategoryUpdateDto>
+            {
+                StatusCode = 200,
+                IsSuccess = true,
+                Message = "category Update successfully",
+                Data = new CategoryUpdateDto
+                {
+                  Id = dto.Id,
+                   Name = dto.Name
+                }
+            };
+        }
+        catch (Exception ex)
+        {
+            return new ResponceResult<CategoryUpdateDto>
+            {
+                StatusCode = 400,
+                IsSuccess = false,
+                Message = ex.Message
+            };
+        }
+    }
+
+
+    // Delete Ctegory
+    public async Task<ResponceResult<bool>> DeleteCategory(int id )
+    {
+        try
+        {
+            var category = await _context.Categories
+               .FirstOrDefaultAsync();
+            if (category == null)
+            {
+                throw new Exception("Category not found");
+            }
+          
+
+            _context.Categories.Remove(category);
+            await _context.SaveChangesAsync();
+
+            return new ResponceResult<bool>
+            {
+                StatusCode = 200,
+                IsSuccess = true,
+                Message = "category deleted successfully",
+               
+              
+            };
+        }
+        catch (Exception ex)
+        {
+            return new ResponceResult<bool>
+            {
+                StatusCode = 400,
+                IsSuccess = false,
+                Message = ex.Message
+            };
         }
     }
 }
