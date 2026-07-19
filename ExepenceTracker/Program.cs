@@ -2,6 +2,9 @@ using ExepenceTracker.Data;
 using ExepenceTracker.IServices;
 using ExepenceTracker.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,8 +12,36 @@ builder.Services.AddDbContext<AppDbContext>(option =>
     option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));   // mapping connection string and AppDbContext
 
 
+// Jwt Authenticattion and authorizaation
+builder.Services.AddAuthentication(options =>     //Register JWT
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;  //whenever a request come in use jWt bearer authentication to identify the user
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;  //Authenticationscheme tel which authentication method you use google, facebook here we selected JWT bearer
+})
+.AddJwtBearer(options =>
+{
+    options.RequireHttpsMetadata = false;
+    options.SaveToken = true;
+
+    options.TokenValidationParameters = new TokenValidationParameters  // token validation parameter contain all validation rule 
+   {
+       ValidateIssuer = true,   // who generate token
+       ValidateAudience = true,   // who should use token
+       ValidateLifetime = true,
+       ValidateIssuerSigningKey = true,
+
+       ValidIssuer = builder.Configuration["Jwt:Issuer"],
+       ValidAudience = builder.Configuration["Jwt:Audience"],
+
+       IssuerSigningKey = new SymmetricSecurityKey(
+           Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)  // jWt liberary need the key as bytes not a normal string  so utf-8 convert string into bytes
+       )
+   };
+});
+
 // Add services to the container.
 builder.Services.AddControllers();
+builder.Services.AddAuthorization();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -29,6 +60,8 @@ if (app.Environment.IsDevelopment())
 
 // Configure the HTTP request pipeline.
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

@@ -19,19 +19,25 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
     [HttpPost("Login")]
-   public async Task<IActionResult> Login([FromBody]LoginDto loginDto)
+    public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
     {
         try
         {
-           var result  = await _authService.LoginUser(loginDto);
-            if(!result.IsSuccess)
-                return NotFound(ResponceResult<string>.Failure("User not found", 0));
-            
-            return Ok(ResponceResult<string>.Success("Login successfully", null));
+            var result = await _authService.LoginUser(loginDto);
+
+            if (!result.IsSuccess)
+            {
+                return StatusCode(result.StatusCode, result);
+            }
+
+            return Ok(result);
         }
-        catch (Exception)
+        catch (Exception )
         {
-                return BadRequest(ResponceResult<string>.Failure("Somthing went wrong", 0));
+            return StatusCode(500, ResponceResult<string>.Failure(
+                "Something went wrong. Please try again later.",
+                500
+            ));
         }
     }
 

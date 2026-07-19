@@ -8,6 +8,6 @@ namespace ExepenceTracker.IServices;
 
 public interface IAuthService
 {
-    Task<ResponceResult<User>> LoginUser(LoginDto dto);
+    Task<ResponceResult<LoginResponseDto>> LoginUser(LoginDto dto);
     Task<ResponceResult<User>> RegisterUser(RegisterDto dto);
 }

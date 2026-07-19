@@ -85,7 +85,7 @@ public class CategoryService : ICategoryService
             {
                 throw new Exception("Category not found");
             }
-            category.Name = dto.Name;
+            category.Name = dto.Name;   // name update here  
 
             _context.Categories.Update(category);
             await _context.SaveChangesAsync();
