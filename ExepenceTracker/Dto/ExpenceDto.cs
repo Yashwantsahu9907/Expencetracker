@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 namespace ExepenceTracker.Dto;
 
-public class ExpenseDto
+public class ExpenceDto
 {
     public int Id { get; set; }
     public string Title { get; set; }

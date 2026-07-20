@@ -30,13 +30,13 @@ builder.Services.AddAuthentication(options =>     //Register JWT
        ValidateLifetime = true,
        ValidateIssuerSigningKey = true,
 
-       ValidIssuer = builder.Configuration["Jwt:Issuer"],
-       ValidAudience = builder.Configuration["Jwt:Audience"],
+        ValidIssuer = builder.Configuration["JWT:Issuer"],
+        ValidAudience = builder.Configuration["JWT:Audience"],
 
-       IssuerSigningKey = new SymmetricSecurityKey(
-           Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!)  // jWt liberary need the key as bytes not a normal string  so utf-8 convert string into bytes
+        IssuerSigningKey = new SymmetricSecurityKey(
+    Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]!) // jWt liberary need the key as bytes not a normal string  so utf-8 convert string into bytes
        )
-   };
+    };
 });
 
 // Add services to the container.
@@ -47,7 +47,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IAuthService, AuthService>(); 
-builder.Services.AddScoped<ICategoryService, CategoryService>(); 
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IExpenceService, ExpenceService>();
+builder.Services.AddScoped<IIncomeService, IncomeService>();
 
 
 var app = builder.Build();
@@ -62,7 +64,6 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthentication();
-
 app.UseAuthorization();
 
 app.MapControllers();

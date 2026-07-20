@@ -17,11 +17,11 @@ public class CategoryController : ControllerBase
 
     [HttpPost("Create")]
 
-    public async Task<IActionResult> Category([FromBody]CategoryDto categoryDto)
+    public async Task<IActionResult> CreateCategory([FromBody]CategoryDto categoryDto)
     {
         return Ok(await _categoryService.CreateCategory(categoryDto));
     }
-
+        
 
     [HttpGet("GetCategory")]
     public async Task<IActionResult> GetCategory()
