@@ -60,4 +60,39 @@ public class ExpenceController : ControllerBase
         var result = await _expenseService.DeleteExpence(id, userId);
         return Ok(result);
     }
+
+
+
+
+    // get Expense by id
+    [Authorize]
+    [HttpGet("GetExpenceById/{id}")]
+    public async Task<IActionResult> GetExpenceById(int id)
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+        if (userIdClaim == null)
+        {
+            return Unauthorized("UserId claim not found.");
+        }
+        int userId = int.Parse(userIdClaim.Value);
+        var result = await _expenseService.GetExpenceById(id, userId);
+        return Ok(result);
+    }
+
+
+
+    // Get all expense
+    [Authorize]
+    [HttpGet("GetAllExpence")]
+    public async Task<IActionResult> GetAllExpence()
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
+        if (userIdClaim == null)
+        {
+            return Unauthorized("UserId claim not found.");
+        }
+        int userId = int.Parse(userIdClaim.Value);
+        var result = await _expenseService.GetAllExpence(userId);
+        return Ok(result);
+    }
 }

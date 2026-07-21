@@ -60,7 +60,7 @@ public class CategoryService : ICategoryService
             var categories = await _context.Categories
                 .Where(x => !x.IsDeleted).AsNoTracking().Select(x => new CategoryDto
                 {
-                    Id = x.Id,
+                    Id = x.Id,  
                     Name = x.Name
                 }).ToListAsync();
             return new ResponceResult<List<CategoryDto>>
